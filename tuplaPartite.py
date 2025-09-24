@@ -2,7 +2,7 @@ def media_gol_partite(tupla_partite):
     sommaGol=0
     contaPartite=0
     for squadra1, squadra2, gol1, gol2 in tupla_partite:
-        sommaGol=gol1+gol2
+        sommaGol+=gol1+gol2
         contaPartite+=1
         print(f"\n{squadra1} vs {squadra2} media gol: {gol1+gol2/2}")
     
@@ -19,12 +19,10 @@ def media_gol_squadra(tupla_partite,squadra):
         elif (squadra==squadra2):
             sommaGolSquadra+=gol2
             countPartite+=1
-        else:
-            sommaGolSquadra+=0
     if (countPartite>0):
-        print(f"\nla media dei gol in tutte le partite della squadra {squadra} è: {sommaGolSquadra/countPartite}")
+        return f"\nla media dei gol in tutte le partite della squadra {squadra} è: {sommaGolSquadra/countPartite}"
     else:
-        print(f"\nla squadra di cui hai chiesto la media è inesistente nella tupla")
+        return f"\nla squadra di cui hai chiesto la media è inesistente nella tupla"
 
 
 def partita_con_piu_gol(tupla_partite):
@@ -37,7 +35,7 @@ def partita_con_piu_gol(tupla_partite):
             golMax=gol1+gol2
             partitaMax=f"{squadra1} vs {squadra2}"
             punteggioMax = f"punteggio: {gol1} - {gol2}"
-    return f"\nla partita con piu gol è {partitaMax} nella partita {partitaMax} con punteggi relativi: {punteggioMax}"
+    return f"\nla partita con piu gol è {partitaMax} con punteggi relativi: {punteggioMax}"
 
 def percentuale_vittorie_squadra(tupla_partite,squadra):
     vittorie=0
@@ -52,12 +50,10 @@ def percentuale_vittorie_squadra(tupla_partite,squadra):
             if(gol1<gol2):
                 vittorie+=1
     if (partiteDisputate>0):
-        return  (vittorie/partiteDisputate)*100
+        return round((vittorie/partiteDisputate)*100,2)
     else:
         return "squadra inesistente"
             
-
-
 
 
 tupla_partite = (
@@ -67,6 +63,7 @@ tupla_partite = (
     ("SquadraD", "SquadraA", 0, 3),
     ("SquadraB", "SquadraD", 1, 2),
 )
+
 scelta=0
 squadra=""
 while True:
@@ -89,10 +86,3 @@ while True:
             print(percentuale_vittorie_squadra(tupla_partite,squadra))
         case 5:
             break
-    
-
-     
-    
-
-
-
