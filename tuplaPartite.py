@@ -1,12 +1,12 @@
 def media_gol_partite(tupla_partite):
-    sommaGol=0
     contaPartite=0
     for squadra1, squadra2, gol1, gol2 in tupla_partite:
+        sommaGol=0
         sommaGol+=gol1+gol2
         contaPartite+=1
         print(f"\n{squadra1} vs {squadra2} media gol: {gol1+gol2/2}")
     
-    print(f"\nmedia gol di tutte le partite:{sommaGol/contaPartite}")
+    print(f"\nmedia gol di tutte le partite: {sommaGol/contaPartite}")
 
 
 def media_gol_squadra(tupla_partite,squadra):
@@ -20,7 +20,7 @@ def media_gol_squadra(tupla_partite,squadra):
             sommaGolSquadra+=gol2
             countPartite+=1
     if (countPartite>0):
-        return f"\nla media dei gol in tutte le partite della squadra {squadra} è: {sommaGolSquadra/countPartite}"
+        return f"\nla media dei gol in tutte le partite della squadra {squadra} è: {round(sommaGolSquadra/countPartite,2)}"
     else:
         return f"\nla squadra di cui hai chiesto la media è inesistente nella tupla"
 
@@ -67,12 +67,12 @@ tupla_partite = (
 scelta=0
 squadra=""
 while True:
-    print("1. media gol di tutte le partite")
+    print("\n1. media gol di tutte le partite")
     print("2. media gol di una squadra ")
     print("3. partite con piu gol")
     print("4. percentuale di vittoria di una squadra")
     print("5. termina il programma")
-    scelta=int(input("inserisci la tua scelta"))
+    scelta=int(input("inserisci la tua scelta: "))
     match scelta:
         case 1:
             media_gol_partite(tupla_partite)
@@ -83,6 +83,7 @@ while True:
             print(partita_con_piu_gol(tupla_partite))
         case 4:
             squadra=input("\nInserisci ls squadra che vuoi sapere la percentuale di vittoria a partita ")
-            print(percentuale_vittorie_squadra(tupla_partite,squadra))
+            print(f"{percentuale_vittorie_squadra(tupla_partite,squadra)}%")
         case 5:
             break
+
